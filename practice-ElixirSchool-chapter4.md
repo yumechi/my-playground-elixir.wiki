@@ -1,4 +1,4 @@
-### 4.pattern matchingを読んで
+# 4.pattern matchingを読んで
 - マッチ演算子、ピン演算子がある
 - elixir では `=` はマッチ演算子である
     - `x = 1` は x に1を代入する 
