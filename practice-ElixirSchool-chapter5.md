@@ -1,4 +1,4 @@
-#### 5.Control Structuresを読んで
+# 5.Control Structuresを読んで
 - 制御構文には `if/unless`, `case`, `cond`, `with` がある
 - `if` 文でfalse判定になるのは、nilである場合とboolean値がfalseである場合である。
 - C言語等のように0がfalse判定されることはない
