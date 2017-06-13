@@ -3,7 +3,7 @@
 - `if` 文でfalse判定になるのは、nilである場合とboolean値がfalseである場合である。
 - C言語等のように0がfalse判定されることはない
 
-```
+```elixir
 iex(1)> if 1 do
 ...(1)>     IO.puts("1はtrue")
 ...(1)> end
@@ -17,7 +17,7 @@ iex(2)> if 0 do
 ```
 
 - else文も書ける
-```
+```elixir
 iex(3)> if is_integer("矢澤にこ") do
 ...(3)>    IO.puts("数字です")
 ...(3)> else
@@ -32,7 +32,7 @@ iex(3)> if is_integer("矢澤にこ") do
 - どの条件にも入らなかった場合は `_` を使って指定する
 - もしどの条件にも当てはまらないものを処理していないと、`CaseClauseError`が発生する
 
-```
+```elixir
 iex(4)> case {:ok, "Hello World", :key, "こんにちは"} do
 ...(4)>    {:ok, result} -> result
 ...(4)>    {:error} -> "Uh oh!"
@@ -57,7 +57,7 @@ iex(5)> case {:ok, "Hello World", :key, "こんにちは"} do
 - 一番最初にマッチしたものが優先される
 - `else`に当たる部分は `true ->` で書く
 
-```
+```elixir
 iex(6)> cond do
 ...(6)>     2 + 2 == 5 ->
 ...(6)>         "多分違いますね"
@@ -72,7 +72,7 @@ iex(6)> cond do
 - ないものを指定するとerrorになる
 - errorになった場合はelseで処理を記述可能
 
-```
+```elixir
 iex(7)> love_live = %{yazawa: "にこ", tojo: "のぞみ"}
 %{tojo: "のぞみ", yazawa: "にこ"}
 iex(8)> with {:ok, first} <- Map.fetch(love_live, :yazawa),

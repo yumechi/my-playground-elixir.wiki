@@ -2,13 +2,13 @@
 
 `|>`について学ぶ。次のメソッドの第一引数として渡すことができる。
 
-```
+```elixir
 foo(bar(baz(new_function(other_function()))))
 ```
 
 これを
 
-```
+```elixir
 other_function() |> new_function() |> baz() |> bar() |> foo()
 ```
 
@@ -16,7 +16,7 @@ other_function() |> new_function() |> baz() |> bar() |> foo()
 
 ただし、くれぐれも処理順には注意。
 
-```
+```elixir
 iex(1)> "hosizora rin" |> String.split
 ["hosizora", "rin"]
 iex(2)> "hosizora rin" |> String.split |> String.upcase
@@ -28,7 +28,7 @@ iex(2)> "hosizora rin" |> String.upcase |> String.split
 
 引数が2つ以上のメソッドにも使えるけど、その際はカッコをちゃんと付けるべき。
 
-```
+```elixir
 iex(5)> "shibuya rin" |> String.ends_with? "rin" 
 warning: parentheses are required when piping into a function call. For example:
 

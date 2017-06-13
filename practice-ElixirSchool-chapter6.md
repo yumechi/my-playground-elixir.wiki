@@ -13,7 +13,7 @@
 - Anonymous Functions（無名関数）
 - Enumとかでもチラホラ出てた
 
-```
+```elixir
 iex(1)> sum = fn (a, b) -> a + b end
 #Function<12.118419387/2 in :erl_eval.expr/5>
 iex(2)> sum.(2, 2)
@@ -21,7 +21,7 @@ iex(2)> sum.(2, 2)
 ```
 
 - 省略記法が存在する
-```
+```elixir
 iex(3)> sum = &(&1 + &2)
 &:erlang.+/2
 iex(4)> sum.(2, 4)
@@ -33,7 +33,7 @@ true
 ```
 
 - Pattern Matchingは引数の型とか見て処理を変える際に便利
-```
+```elixir
 iex(7)> handle_result = fn  
 ...(7)>    {:ok, result} -> IO.puts "結果を受け取りました！"
 ...(7)>    {:error} -> "何かエラーが起きています
@@ -57,7 +57,7 @@ iex(12)> handle_result.({:hoge})
 
 - 一番最後のパターン失敗してるけど、多分elseとかアンダースコアで受け取ってやればうまくいくのかな？
 - アンダースコアでうまくいきました！
-```
+```elixir
 iex(13)> handle_result = fn                                  
 ...(13)>    {:ok, result} -> IO.puts "結果を受け取りました！"
 ...(13)>    {:error} -> "何かエラーが起きています"           
@@ -74,7 +74,7 @@ iex(14)> handle_result.({:hoge})
 - (Java人間なので、moduleがClassに当たるようなものにしか見えないけど、アッてるのかな？）
 - 短く `def hello(name), do: "Hello, " <> name` とも書ける
 
-```
+```elixir
 iex(15)> defmodule Greeter do
 ...(15)>   def hello(name) do
 ...(15)>     "Hello, " <> name
@@ -89,7 +89,7 @@ iex(16)> Greeter.hello("シアンちゃん")
 ```
 
 - 名前付き関数でもpatternが使える
-```
+```elixir
 iex(1)> defmodule Length do
 ...(1)>   def of([]), do: 0
 ...(1)>   def of([ _ | tail]), do: 1 + of(tail)
@@ -108,7 +108,7 @@ iex(3)> Length.of [1, 2, 3, 4, 5, "ダメ押し"]
 - 他言語でのオーバーロード機能に似ているけど、これらは別々の関数として扱われます、と記載がある。
 - （他言語でのオーバーロード機能はパターンマッチのほうが近いっぽい）
 
-```
+```elixir
 iex(6)> defmodule Greeter2 do                     
 ...(6)>   def hello(), do: "だれかさんこんにちはー"
 ...(6)>   def hello(name), do: name <> "さんこんにちはー"
@@ -127,7 +127,7 @@ iex(9)> Greeter2.hello "レトリー", "モア"
 ```
 
 - `defp` で宣言するとprivateメソッドになる。
-```
+```elixir
 iex(10)> defmodule Greeter do                             
 ...(10)>   def hello(name), do: "ウェルカムようこそ#{name}"
 ...(10)>   defp phrase, do: "じゃぱりぱーく"               
@@ -145,7 +145,7 @@ iex(11)> Greeter.phrase
 ```
 
 - 変数の型を見て処理を変える方法はもう1つあるみたい。それがこのガード。
-```
+```elixir
 iex(11)> defmodule Greeter do
 ...(11)>   def hello(names) when is_list(names) do
 ...(11)>     names 
@@ -173,7 +173,7 @@ iex(12)> Greeter.hello ["シューゴ", "レナ"]
 - デフォルト引数は `argument \\ value` ノカタチで宣言するみたい
 - ガードと組み合わせると少しめんどくさい
 
-```
+```elixir
 iex(13)> defmodule Greeter do
 ...(13)>   def hello(names, country \\ "en")
 ...(13)>   def hello(names, country) when is_list(names) do
