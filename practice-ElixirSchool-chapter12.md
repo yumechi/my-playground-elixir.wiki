@@ -60,6 +60,10 @@ end
 - `refute` はassertに似ているが、assertがtrueになることを期待しているのに対し、refuteはfalseになることを期待して書く
 - エラーが起こりうるassertの場合は、`assert_raise`を使う。詳しくは次章
 - 送信するメッセージのテストが必要な場合もある。その際は`assert_received`を使う（日本語版に記載なし）
+
+- `capture_io` と `capture_log`
+- ExUnit.CaptureIO を使うと、元の動作を変えずにログを取得できる
+- 日本語ページにないので、ログの出力先がよくわからず（調べてる）
  
 
 ## 英単語リスト
