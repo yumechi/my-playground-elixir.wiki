@@ -63,8 +63,17 @@ end
 
 - `capture_io` と `capture_log`
 - ExUnit.CaptureIO を使うと、元の動作を変えずにログを取得できる
-- 日本語ページにないので、ログの出力先がよくわからず（調べてる）
- 
+- `capture_io` はコンソールへの出力をテスト対象にする
+- `capture_log` はLoggerでの出力をテスト対象にする
+
+- Test Setup
+- テストの前にインスタンスのsetupが必要な場合がある
+- `setup_all`や`setup`でやりましょう
+- `setup`は各テストの前に、`setup_all`は1度だけ呼ばれる
+
+- Mocking -> 結論から言うと使わないでください
+- ちゃんとした設計ならば、そこまで問題のあるコード構成にならないはず
+- 必要ならbehaviousとコールバックをうまく使えば良い
 
 ## 英単語リスト
 - obvious: 明らかに
